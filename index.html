@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahorcado: Escenario Modificado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>El Ahorcado del Desarrollo</h1>
+        <p class="subtitle">Temas: Impacto Humano, Estado y Sustentabilidad</p>
+
+        <div class="main-content">
+            <div class="hangman-box">
+                <div class="base"></div>
+                <div class="post"></div>
+                <div class="bar"></div>
+                <div class="rope"></div>
+                <div class="man-part head hidden"></div>
+                <div class="man-part body hidden"></div>
+                <div class="man-part left-arm hidden"></div>
+                <div class="man-part right-arm hidden"></div>
+                <div class="man-part left-leg hidden"></div>
+                <div class="man-part right-leg hidden"></div>
+            </div>
+
+            <div class="game-play">
+                <div class="hint-container">
+                    <strong>Pista:</strong> <span id="hint-text">Cargando pista...</span>
+                </div>
+                
+                <div class="word-display" id="word-display"></div>
+                
+                <p class="attempts">Errores: <span id="wrong-counter">0</span> / 6</p>
+                
+                <div class="keyboard" id="keyboard"></div>
+            </div>
+        </div>
+
+        <button class="btn-reset" id="btn-reset">Reiniciar Juego</button>
+    </div>
+
+    <div class="modal" id="game-modal">
+        <div class="modal-content">
+            <h2 id="modal-title">¡Ganaste!</h2>
+            <p id="modal-message"></p>
+            <button class="btn-reset" id="btn-modal-reset">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
