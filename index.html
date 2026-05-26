@@ -11,41 +11,66 @@
         <h1>El Ahorcado del Desarrollo</h1>
         <p class="subtitle">Temas: Impacto Humano, Estado y Sustentabilidad</p>
 
-        <div class="main-content">
-            <div class="hangman-box">
-                <div class="base"></div>
-                <div class="post"></div>
-                <div class="bar"></div>
-                <div class="rope"></div>
-                <div class="man-part head hidden"></div>
-                <div class="man-part body hidden"></div>
-                <div class="man-part left-arm hidden"></div>
-                <div class="man-part right-arm hidden"></div>
-                <div class="man-part left-leg hidden"></div>
-                <div class="man-part right-leg hidden"></div>
+        <div id="setup-container">
+            <div class="hint-container" style="margin-bottom: 20px; text-align: center;">
+                <strong>Configuración del Equipo:</strong> Ingresa el nombre de los integrantes (Mínimo 1, Máximo 3).
             </div>
-
-            <div class="game-play">
-                <div class="hint-container">
-                    <strong>Pista:</strong> <span id="hint-text">Cargando pista...</span>
-                </div>
-                
-                <div class="word-display" id="word-display"></div>
-                
-                <p class="attempts">Errores: <span id="wrong-counter">0</span> / 6</p>
-                
-                <div class="keyboard" id="keyboard"></div>
+            <div style="display: flex; flex-direction: column; gap: 10px; max-width: 400px; margin: 0 auto 20px auto;">
+                <input type="text" id="player1" placeholder="Nombre Jugador 1" class="key" style="background: #1e293b; text-transform: none; padding: 10px; cursor: text; text-align: left;">
+                <input type="text" id="player2" placeholder="Nombre Jugador 2 (Opcional)" class="key" style="background: #1e293b; text-transform: none; padding: 10px; cursor: text; text-align: left;">
+                <input type="text" id="player3" placeholder="Nombre Jugador 3 (Opcional)" class="key" style="background: #1e293b; text-transform: none; padding: 10px; cursor: text; text-align: left;">
             </div>
+            <button class="btn-reset" id="btn-start-game">Iniciar Partida</button>
         </div>
 
-        <button class="btn-reset" id="btn-reset">Reiniciar Juego</button>
+        <div id="main-game-content" style="display: none;">
+            <div style="margin-bottom: 15px; display: flex; justify-content: space-between; padding: 0 10px;">
+                <p class="attempts" style="margin: 0;">Progreso: <span id="word-round-counter" style="color: var(--primary); font-weight: bold;">1</span> / 6 palabras</p>
+                <p class="attempts" style="margin: 0;">Turno de: <span id="current-player-turn" style="color: var(--accent-green); font-weight: bold;">-</span></p>
+            </div>
+
+            <div class="main-content">
+                <div class="hangman-box">
+                    <div class="base"></div>
+                    <div class="post"></div>
+                    <div class="bar"></div>
+                    <div class="rope"></div>
+                    <div class="man-part head hidden"></div>
+                    <div class="man-part body hidden"></div>
+                    <div class="man-part left-arm hidden"></div>
+                    <div class="man-part right-arm hidden"></div>
+                    <div class="man-part left-leg hidden"></div>
+                    <div class="man-part right-leg hidden"></div>
+                </div>
+
+                <div class="game-play">
+                    <div class="hint-container">
+                        <strong>Pista:</strong> <span id="hint-text">Cargando pista...</span>
+                    </div>
+                    
+                    <div class="word-display" id="word-display"></div>
+                    
+                    <p class="attempts">Errores: <span id="wrong-counter">0</span> / 6</p>
+                    
+                    <div class="keyboard" id="keyboard"></div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-reset" id="btn-reset">Reiniciar Ronda</button>
+                <button class="btn-reset" id="btn-go-to-menu" style="border-color: var(--text-muted); color: var(--text-muted);">Menú Principal</button>
+            </div>
+        </div>
     </div>
 
     <div class="modal" id="game-modal">
         <div class="modal-content">
             <h2 id="modal-title">¡Ganaste!</h2>
             <p id="modal-message"></p>
-            <button class="btn-reset" id="btn-modal-reset">Jugar de nuevo</button>
+            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <button class="btn-reset" id="btn-modal-reset" style="width: 100%;">Siguiente</button>
+                <button class="btn-reset" id="btn-modal-menu" style="width: 100%; display: none; border-color: var(--text-muted); color: var(--text-muted);">Volver al Menú</button>
+            </div>
         </div>
     </div>
 
